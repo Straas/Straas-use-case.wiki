@@ -27,7 +27,7 @@ Please refer to following link for api document:
 2. android sdk (5/24 online)
 3. ios sdk (5/24 online)
 
-With [video detail](https://straas.github.io/StraaS-web-document/#video-get-video-details), the client could implement the messages replay by using the `live_started_at`, `live_ended_at` combine with the player playtime to fetch a short period of archive messages like following figures and implement self-designed UI/UX.
+Besides archived messages, if you also are StraaS streaming cloud's customer, you can fetch [video detail](https://straas.github.io/StraaS-web-document/#video-get-video-details) and the you could implement the messages replay by using the `live_started_at`, `live_ended_at` combine with the player playtime to fetch a short period of archive messages to achieve self-designed UI/UX.
 
 
 
