@@ -1,15 +1,16 @@
+
 <img src="https://github.com/StraaS/StraaS-use-case/blob/master/asset/image/vod%20replay.jpg?raw=true" height="360">
 
-With StraaS, after a live is ended, the live will be transcoded to a VoD(video on demand) right after the live is ended. This VoD could bring significant value for content owner. For live content, interactions are crucial part of content. To provide the VoD audiences similar experiences as the live audiences, how to let the message replay as live is one of StraaS's key feature.
+With StraaS, after a live is ended, the live will be transcoded to a VoD(video on demand) right after the live is ended (3 minutes at most). These VoDs could bring significant value for content owners. For live content, interactions are crucial part of content. To provide the VoD audiences similar experiences as the live audiences, how to let the message replay just like the content is in live is one of StraaS's key goal.
 
 To achieve this feature, StraaS provides 2 steps practice:
-1. [Archive the messages through server to server API after the live show is ended](#1-archive-the-messages)
-2. Fetch archived messages through SDK (Web, Android, iOS), StraaS provide convenient interface to help our customers to implement this feature.
+1. [Archive the messages](#1-archive-the-messages): Through server to server API after the live show is ended
+2. [Fetch archived messages](#2-fetch-archived-messages-through-sdk): Through SDK (Web, Android, iOS), StraaS provide convenient interface to help our customers to implement this feature.
 
-We will introduce the detail of each step
+We introduce the detail of each step in following sections
 
-### 1. Archive the Messages
-Originally, you need to fetch the old messages through the [getMessages]() function, which is designed for fetching quickly changing messages for live scenario, so the interface and longer response time are sacrificed to fit this scenario. In messages replay, the requirements are quite different from live.
+###  Step 1: Archive the Messages
+Originally, you need to fetch the old messages through the getMessages([web](https://straas.github.io/StraaS-web-messaging/MessageManager.html), [android](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/messaging/ChatroomManager.html), [ios](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)getMessagesForChatroom:configuration:success:failure:)) function, which is designed for fetching quickly changing messages for live scenario, so the interface and longer response time are sacrificed to fit this scenario. In messages replay, the requirements are quite different from live.
 
 In messages replay, how to fetch large and fixed data and provide a **short response time** are the key factors. To achieve  this goal, we provide an API for [`Archive Messages`](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Public-API#post-archive-messages) to archive a block of messages to facilitate the following step.
 
@@ -19,7 +20,7 @@ When using [`Archive Messages API`](https://github.com/StraaS/StraaS-web-documen
 
 3. `msgType`: For different use cases, you might want to archive different kinds of messages(The difference of `raw` and `text is explain in [here](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Concept#2-channel-of-messages)).
 
-### 2. Fetch archived messages through SDK
+### Step 2: Fetch archived messages through SDK
 After the message is properly archived, the sdk could fetch the correct bundle of archived messages by using `archiveId`.
 
 Please refer to following link for api document:
