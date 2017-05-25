@@ -15,7 +15,7 @@ Originally, you need to fetch the old messages through the getMessages([web](htt
 In messages replay, how to fetch large and fixed data and provide a **short response time** are the key factors. To achieve  this goal, we provide an API for [`Archive Messages`](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Public-API#post-archive-messages) to archive a block of messages to facilitate the following step.
 
 When using [`Archive Messages API`](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Public-API#post-archive-messages), you need to decide
-1. `archiveId`:  This id could be decided by yourself, and would be used to fetch the correct archived messages in next step. For **best practice**, if each chat is mapping to single live event, we recommended to use `chatroomName` as the `archiveId`, . Otherwise, you could use `live event id` as the `archiveId`
+1. `archiveId`:  This id could be decided by yourself, and would be used to fetch the correct archived messages in next step. For **best practice**, if each chat is mapping to a single live event, we recommended to use `chatroomName` as the `archiveId`, . Otherwise, you could use `live event id` as the `archiveId`
 2. `oldestDate`, `latestDate`: Besides the archiveId, you also need to decide the time period. This period could be get in the next step.
 
 3. `msgType`: For different use cases, you might want to archive different kinds of messages(The difference of `raw` and `text` is explain in [here](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Concept#2-channel-of-messages)).
