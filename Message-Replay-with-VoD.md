@@ -4,8 +4,8 @@
 With StraaS, after a live is ended, the live will be transcoded to a VoD(video on demand) right after the live is ended (3 minutes at most). These VoDs could bring significant value for content owners. For live content, interactions are crucial part of content. To provide the VoD audiences similar experiences as the live audiences, how to let the message replay just like the content is in live is one of StraaS's key goal.
 
 To achieve this feature, StraaS provides 2 steps practice:
-1. [Archive the messages](#1-archive-the-messages): Through server to server API after the live show is ended
-2. [Fetch archived messages](#2-fetch-archived-messages-through-sdk): Through SDK (Web, Android, iOS), StraaS provide convenient interface to help our customers to implement this feature.
+1. [Archive the messages](#step-1-archive-the-messages): Through server to server API after the live show is ended
+2. [Fetch archived messages](#step-2-fetch-archived-messages-through-sdk): Through SDK (Web, Android, iOS), StraaS provide convenient interface to help our customers to implement this feature.
 
 We introduce the detail of each step in following sections
 
@@ -18,7 +18,7 @@ When using [`Archive Messages API`](https://github.com/StraaS/StraaS-web-documen
 1. `archiveId`:  This id could be decided by yourself, and would be used to fetch the correct archived messages in next step. For **best practice**, if each chat is mapping to single live event, we recommended to use `chatroomName` as the `archiveId`, . Otherwise, you could use `live event id` as the `archiveId`
 2. `oldestDate`, `latestDate`: Besides the archiveId, you also need to decide the time period. This period could be get in the next step.
 
-3. `msgType`: For different use cases, you might want to archive different kinds of messages(The difference of `raw` and `text is explain in [here](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Concept#2-channel-of-messages)).
+3. `msgType`: For different use cases, you might want to archive different kinds of messages(The difference of `raw` and `text` is explain in [here](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Concept#2-channel-of-messages)).
 
 ### Step 2: Fetch archived messages through SDK
 After the message is properly archived, the sdk could fetch the correct bundle of archived messages by using `archiveId`.
